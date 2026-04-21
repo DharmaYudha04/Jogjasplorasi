@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/services/auth_service.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../widgets/batik_background.dart';
 import '../../../widgets/glass_container.dart';
+import '../../../widgets/premium_controls.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -72,7 +74,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: BatikBackground(
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(18),
+              padding: AppSpacing.screenPadding,
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 480),
@@ -92,27 +94,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           Text('Buat akun baru', style: Theme.of(context).textTheme.headlineSmall),
                         ],
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AppSpacing.xs),
                       Text('Mulai simpan destinasi favorit, fun fact budaya, dan rencana eksplorasi Jogja Anda.', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary)),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: AppSpacing.lg),
                       TextField(controller: _nameController, decoration: const InputDecoration(labelText: 'Nama lengkap')),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.sm),
                       TextField(controller: _emailController, decoration: const InputDecoration(labelText: 'Email')),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.sm),
                       TextField(controller: _passwordController, obscureText: true, decoration: const InputDecoration(labelText: 'Password')),
-                      const SizedBox(height: 16),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: _loading ? null : _register,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            child: _loading
-                                ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
-                                : const Text('Buat Akun'),
-                          ),
-                        ),
-                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      _loading
+                          ? const Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)))
+                          : PremiumPrimaryButton(label: 'Buat Akun', onPressed: _register),
                     ],
                   ),
                 ),

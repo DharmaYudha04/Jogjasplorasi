@@ -5,6 +5,7 @@ import 'app.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/favorites_service.dart';
 import 'core/services/notification_service.dart';
+import 'core/theme/theme_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,5 +13,6 @@ Future<void> main() async {
   await AuthService.instance.init();
   await FavoritesService.instance.init();
   await NotificationService.instance.init();
+  await ThemeProvider.instance.init();
   runApp(const JogjasplorasiApp());
 }

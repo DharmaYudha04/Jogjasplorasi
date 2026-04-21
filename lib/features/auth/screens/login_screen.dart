@@ -5,10 +5,12 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/navigation/app_page_route.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/services/biometric_service.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../widgets/animated_pressable.dart';
 import '../../../widgets/batik_background.dart';
 import '../../../widgets/glass_container.dart';
+import '../../../widgets/premium_controls.dart';
 import '../../main_nav/main_navigation_screen.dart';
 import 'register_screen.dart';
 
@@ -82,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFFFFF8EE), Color(0xFFF3E3BF), Color(0xFFE6D1BD)],
+              colors: [Color(0xFFF8FAFD), Color(0xFFF0F4FB), Color(0xFFE9EEF8)],
             ),
           ),
           child: SafeArea(
@@ -119,60 +121,41 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                     'Temukan tempat hari ini, kuliner pilihan, dan cerita budaya Jogja dalam satu aplikasi.',
                                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
                                   ),
-                                  const SizedBox(height: 24),
+                                  const SizedBox(height: AppSpacing.lg),
                                   TextField(controller: _emailController, decoration: const InputDecoration(labelText: 'Email', hintText: 'nama@email.com')),
-                                  const SizedBox(height: 12),
+                                  const SizedBox(height: AppSpacing.sm),
                                   TextField(controller: _passwordController, obscureText: true, decoration: const InputDecoration(labelText: 'Password', hintText: 'Masukkan password')),
-                                  const SizedBox(height: 18),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: FilledButton(
-                                      onPressed: _loading ? null : _login,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 16),
-                                        child: _loading
-                                            ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
-                                            : const Text('Login Manual'),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
+                                  const SizedBox(height: AppSpacing.md),
+                                  _loading
+                                      ? const Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)))
+                                      : PremiumPrimaryButton(label: 'Login Manual', onPressed: _login),
+                                  const SizedBox(height: AppSpacing.sm),
                                   Row(
                                     children: [
                                       Expanded(
-                                        child: OutlinedButton.icon(
-                                          onPressed: _biometricLogin,
-                                          icon: const Icon(Icons.fingerprint_rounded),
-                                          label: const Padding(
-                                            padding: EdgeInsets.symmetric(vertical: 14),
-                                            child: Text('Biometrik'),
-                                          ),
-                                        ),
+                                        child: PremiumSecondaryButton(label: 'Biometrik', icon: Icons.fingerprint_rounded, onPressed: _biometricLogin),
                                       ),
-                                      const SizedBox(width: 12),
+                                      const SizedBox(width: AppSpacing.sm),
                                       Expanded(
-                                        child: OutlinedButton.icon(
+                                        child: PremiumSecondaryButton(
+                                          label: 'Google',
                                           onPressed: () {
                                             ScaffoldMessenger.of(context).showSnackBar(
                                               const SnackBar(content: Text('Google Sign-In disiapkan sebagai pengembangan tahap lanjut.')),
                                             );
                                           },
-                                          icon: const Icon(Icons.account_circle_outlined),
-                                          label: const Padding(
-                                            padding: EdgeInsets.symmetric(vertical: 14),
-                                            child: Text('Google'),
-                                          ),
+                                          icon: Icons.account_circle_outlined,
                                         ),
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: AppSpacing.md),
                                   Container(
                                     padding: const EdgeInsets.all(14),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.45),
+                                      color: Theme.of(context).colorScheme.surface.withOpacity(0.45),
                                       borderRadius: BorderRadius.circular(20),
-                                      border: Border.all(color: Colors.white.withOpacity(0.35)),
+                                      border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.6)),
                                     ),
                                     child: Row(
                                       children: [
@@ -187,7 +170,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                       ],
                                     ),
                                   ),
-                                  const SizedBox(height: 12),
+                                  const SizedBox(height: AppSpacing.sm),
                                   Center(
                                     child: TextButton(
                                       onPressed: () => Navigator.of(context).push(AppPageRoute(page: const RegisterScreen())),
@@ -237,7 +220,7 @@ class _BrandPanel extends StatelessWidget {
               width: 74,
               height: 74,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [AppColors.goldSoft, AppColors.gold]),
+                gradient: const LinearGradient(colors: [AppColors.primarySoft, AppColors.primary]),
                 borderRadius: BorderRadius.circular(22),
               ),
               child: const Icon(Icons.travel_explore_rounded, color: Colors.white, size: 38),

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/navigation/app_page_route.dart';
@@ -7,6 +8,7 @@ import '../explore/screens/explore_screen.dart';
 import '../feedback/screens/feedback_screen.dart';
 import '../home/screens/home_screen.dart';
 import '../profile/screens/profile_screen.dart';
+import '../../shared/components/floating_bottom_nav.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -47,34 +49,34 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           child: IndexedStack(index: _index, children: _screens),
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (value) async {
+      bottomNavigationBar: FloatingBottomNav(
+        currentIndex: _index,
+        onTap: (value) async {
           if (value == 4) {
             final ok =
-                await showDialog<bool>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: const Text('Logout'),
-                    content: const Text('Apakah Anda yakin ingin keluar?'),
-                    actions: [
-                      TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
-                      FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Keluar')),
-                    ],
-                  ),
-                ) ??
+                    await showDialog<bool>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: const Text('Logout'),
+                        content: const Text('Apakah Anda yakin ingin keluar?'),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+                          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Keluar')),
+                        ],
+                      ),
+                    ) ??
                 false;
             if (ok) await _logout();
             return;
           }
           setState(() => _index = value);
         },
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_rounded), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.explore_rounded), label: 'Explore'),
-          NavigationDestination(icon: Icon(Icons.person_rounded), label: 'Profile'),
-          NavigationDestination(icon: Icon(Icons.feedback_rounded), label: 'Saran'),
-          NavigationDestination(icon: Icon(Icons.logout_rounded), label: 'Logout'),
+        items: const [
+          FloatingBottomNavItem(icon: CupertinoIcons.house, activeIcon: CupertinoIcons.house_fill, label: 'Home'),
+          FloatingBottomNavItem(icon: CupertinoIcons.compass, activeIcon: CupertinoIcons.compass_fill, label: 'Explore'),
+          FloatingBottomNavItem(icon: CupertinoIcons.person, activeIcon: CupertinoIcons.person_fill, label: 'Profile'),
+          FloatingBottomNavItem(icon: CupertinoIcons.chat_bubble, activeIcon: CupertinoIcons.chat_bubble_fill, label: 'Saran'),
+          FloatingBottomNavItem(icon: CupertinoIcons.square_arrow_right, activeIcon: CupertinoIcons.square_arrow_right_fill, label: 'Logout'),
         ],
       ),
     );

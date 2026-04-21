@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:map_launcher/map_launcher.dart';
 
 import '../../../core/services/favorites_service.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../data/models/destination.dart';
 import '../../../widgets/glass_container.dart';
+import '../../../widgets/premium_controls.dart';
+import '../../../widgets/section_header.dart';
 
 class DestinationDetailScreen extends StatefulWidget {
   const DestinationDetailScreen({super.key, required this.destination});
@@ -71,50 +74,40 @@ class _DestinationDetailScreenState extends State<DestinationDetailScreen> {
             ],
           ),
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
+              child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Chip(label: Text(d.category)),
+                      PremiumIconPill(icon: Icons.category_rounded, label: d.category),
                       const SizedBox(width: 8),
-                      Chip(label: Text('⭐ ${d.rating}')),
+                      PremiumIconPill(icon: Icons.star_rounded, label: '${d.rating}'),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: AppSpacing.sm),
                   Text(d.description, style: Theme.of(context).textTheme.bodyLarge),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   GlassContainer(
                     borderRadius: 28,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Tahukah Kamu?', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                        const SectionHeader(title: 'Tahukah Kamu?'),
                         const SizedBox(height: 8),
                         Text(d.funFact),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   _detailRow(Icons.location_on_rounded, d.locationLabel),
                   _detailRow(Icons.access_time_rounded, d.openHours),
                   _detailRow(Icons.payments_rounded, AppFormatters.rupiah(d.ticketPrice)),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   Wrap(spacing: 8, runSpacing: 8, children: d.tags.map((tag) => Chip(label: Text(tag))).toList()),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.icon(
-                      onPressed: _openMap,
-                      icon: const Icon(Icons.map_rounded),
-                      label: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 15),
-                        child: Text('Buka Navigasi'),
-                      ),
-                    ),
-                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  PremiumPrimaryButton(label: 'Buka Navigasi', icon: Icons.map_rounded, onPressed: _openMap),
                 ],
               ),
             ),
